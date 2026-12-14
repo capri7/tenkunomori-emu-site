@@ -1,13 +1,22 @@
-/* 天空の森 エミュー牧場 */
+/* =========================================================
+   天空の森 エミュー牧場
+   色を変えたいときは、すぐ下の :root の色だけを直します
+   ========================================================= */
 :root {
-  --green: #3f5d3a;
-  --green-dark: #2b4128;
-  --sky: #e9f1ee;
-  --earth: #8a6a46;
-  --paper: #fbfaf6;
+  --moss: #4d6340;        /* モスグリーン */
+  --moss-dark: #2f3f28;   /* 濃いモスグリーン */
+  --moss-pale: #eef1e6;   /* うすいモスグリーン(交互の背景) */
+  --brown: #5b2e12;       /* こげ茶 */
+  --orange: #e8892f;      /* 足あとのオレンジ */
+  --paper: #fbfaf6;       /* 生成り(ページの背景) */
+  --card: #ffffff;
   --text: #2b2b26;
   --muted: #6b6a60;
-  --line: #e2ded2;
+  --line: #e4e0d3;
+  --radius: 14px;
+  --shadow: 0 1px 3px rgba(47,63,40,.06), 0 10px 30px rgba(47,63,40,.09);
+  /* エミューの足あと(3本指) */
+  --foot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 22V9'/%3E%3Cpath d='M12 13 5 4'/%3E%3Cpath d='M12 13l7-9'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 * { box-sizing: border-box; }
@@ -16,14 +25,18 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
   color: var(--text);
   background: var(--paper);
-  line-height: 1.85;
+  line-height: 1.9;
+  letter-spacing: .03em;
   -webkit-text-size-adjust: 100%;
 }
 
-a { color: var(--green); }
+a { color: var(--moss); text-underline-offset: .2em; }
+a:hover { color: var(--brown); }
+
+img { max-width: 100%; }
 
 /* ---- 一番上の写真(横いっぱいに出す) ---- */
 .hero { margin: 0; line-height: 0; }
@@ -50,93 +63,337 @@ a { color: var(--green); }
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: .25rem 1.25rem;
-  padding: .6rem 1rem;
-  background: rgba(251,250,246,.95);
+  gap: .2rem 2.2rem;
+  padding: .85rem 1rem;
+  background: rgba(251,250,246,.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-weight: 700;
 }
 .menu a {
+  position: relative;
   text-decoration: none;
   font-size: .95rem;
-  color: var(--green-dark);
+  letter-spacing: .1em;
+  color: var(--moss-dark);
+  padding: .15rem 0;
 }
-.menu a:hover { text-decoration: underline; }
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transition: transform .2s;
+}
+.menu a:hover { color: var(--moss-dark); }
+.menu a:hover::after { transform: scaleX(1); }
 
 /* ---- 各欄 ---- */
 .section {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 3.5rem 1.25rem 1rem;
-  scroll-margin-top: 3rem;
+  padding: 5.5rem 1.25rem;
+  scroll-margin-top: 3.5rem;
 }
+/* 欄ごとに背景を交互にする */
+.section-numbers,
+.section-photos,
+.section-access { background: var(--moss-pale); }
+
+.inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* 見出し: 英語の小さな文字 + 日本語 */
 .section h2 {
-  margin: 0 0 1.25rem;
-  font-size: 1.5rem;
-  color: var(--green-dark);
-  letter-spacing: .08em;
+  margin: 0 0 3rem;
+  text-align: center;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  line-height: 1.4;
+  color: var(--moss-dark);
+  letter-spacing: .14em;
+}
+.section h2 .en {
   display: flex;
   align-items: center;
-  gap: .75rem;
+  justify-content: center;
+  gap: .5em;
+  margin-bottom: .35rem;
+  font-size: .78rem;
+  letter-spacing: .32em;
+  color: var(--orange);
 }
-.section h2::after {
+.section h2 .en::before {
   content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--line);
+  width: 1.2em;
+  height: 1.2em;
+  background: var(--orange);
+  -webkit-mask: var(--foot) center / contain no-repeat;
+  mask: var(--foot) center / contain no-repeat;
 }
 
 .placeholder { color: var(--muted); }
 
+/* ---- 牧場について ---- */
+.about-text {
+  max-width: 38em;
+  margin: 0 auto;
+  font-size: 1.05rem;
+}
+.about-text p { margin: 0 0 1.7em; }
+.about-text p:last-child { margin-bottom: 0; }
+.about-text .lead {
+  padding-bottom: 1.7em;
+  border-bottom: 1px dashed var(--line);
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 2;
+  color: var(--moss-dark);
+}
+
 /* ---- お知らせ ---- */
-.news-list { display: grid; gap: 1rem; }
+.news-list {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 46em;
+  margin: 0 auto;
+}
 .news-item {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--earth);
-  border-radius: 6px;
-  padding: 1rem 1.25rem;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem 1.8rem;
 }
 .news-date {
+  display: inline-block;
   margin: 0;
-  font-size: .9rem;
-  color: var(--earth);
-  font-weight: bold;
+  padding: .1rem .8rem;
+  border-radius: 999px;
+  background: var(--moss);
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .06em;
 }
 .news-title {
-  margin: .2rem 0 .4rem;
-  font-size: 1.15rem;
+  margin: .7rem 0 .4rem;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--moss-dark);
 }
 .news-body {
   margin: 0;
   white-space: pre-line;
 }
-.news-empty { color: var(--muted); }
+.news-empty { text-align: center; color: var(--muted); }
 
-/* ---- 写真 ---- */
+/* ---- ギャラリー ---- */
+/* 文字の入った画像もあるので、切らずに全体を出す。パソコンは2列、スマホは1列 */
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: .75rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+  align-items: start;
 }
+/* 枚数が奇数のとき、最後の1枚は横いっぱいに出す */
+.gallery img:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .gallery img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 6px;
-  background: var(--sky);
   display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+
+/* ---- 想いのことば(写真の上に文字) ---- */
+.message {
+  position: relative;
+  padding: 7rem 1.25rem;
+  text-align: center;
+  color: #fff;
+  background:
+    linear-gradient(rgba(35,45,28,.62), rgba(35,45,28,.62)),
+    url("images/photo-6.jpg") center 40% / cover no-repeat;
+  background-attachment: scroll;
+}
+.message-main {
+  margin: 0;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 4.6vw, 2.9rem);
+  line-height: 1.6;
+  letter-spacing: .14em;
+  text-shadow: 0 2px 12px rgba(0,0,0,.35);
+}
+.message-sub {
+  margin: 1.4rem 0 0;
+  font-size: clamp(.95rem, 2vw, 1.1rem);
+  letter-spacing: .12em;
+  opacity: .92;
+}
+
+/* ---- 数字で見る牧場 ---- */
+.numbers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1rem;
+}
+.numbers li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.6rem 1rem 1.4rem;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.num-label {
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.num {
+  margin: .2rem 0 .1rem;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  font-size: 2.8rem;
+  line-height: 1.2;
+  color: var(--orange);
+  letter-spacing: .02em;
+}
+.num small {
+  margin-left: .15em;
+  font-size: .4em;
+  color: var(--moss-dark);
+}
+.num-note {
+  font-size: .82rem;
+  color: var(--moss);
+  font-weight: 500;
+}
+.numbers-note {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-size: .78rem;
+  color: var(--muted);
+}
+.numbers-why {
+  margin: 3rem auto 0;
+  max-width: 34em;
+  text-align: center;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 2;
+  color: var(--moss-dark);
+}
+
+/* ---- 応援する ---- */
+.support-lead {
+  max-width: 34em;
+  margin: -1rem auto 2.6rem;
+  text-align: center;
+  font-size: 1.05rem;
+}
+.support-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+.support-list li {
+  position: relative;
+  padding: 2.2rem 1.6rem 1.7rem;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--moss);
+}
+.support-list li:last-child { border-top-color: var(--orange); }
+.support-list .step {
+  position: absolute;
+  top: 1rem;
+  right: 1.2rem;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--moss-pale);
+  -webkit-text-stroke: 1px #c9d2bb;
+}
+.support-list h3 {
+  margin: 0 0 .6rem;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 1.2rem;
+  color: var(--moss-dark);
+}
+.support-list p { margin: 0; font-size: .95rem; }
+.soon {
+  display: inline-block;
+  margin-left: .5em;
+  padding: 0 .6em;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  font-size: .7rem;
+  vertical-align: .2em;
+  letter-spacing: .08em;
 }
 
 /* ---- アクセス ---- */
-.address { font-size: 1.1rem; }
+.access-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 2rem;
+  align-items: center;
+}
+.access-info {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+.address {
+  margin: 0 0 1.2rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.8;
+}
+.access-info p:last-child { margin: 0; }
+.map-link {
+  display: inline-block;
+  padding: .6rem 1.4rem;
+  border-radius: 999px;
+  background: var(--moss);
+  color: #fff;
+  text-decoration: none;
+  font-size: .92rem;
+  font-weight: 500;
+  transition: background .2s;
+}
+.map-link:hover { background: var(--moss-dark); color: #fff; }
 .map {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 6px;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
   overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--sky);
+  box-shadow: var(--shadow);
+  background: #dde3d3;
 }
 .map iframe {
   position: absolute;
@@ -149,27 +406,81 @@ a { color: var(--green); }
 /* ---- 連絡先 ---- */
 .contact {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: .5rem 1.5rem;
-  margin: 0;
-  font-size: 1.1rem;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 1.2rem;
+  max-width: 46em;
+  margin: 0 auto;
 }
-.contact dt { font-weight: bold; color: var(--green-dark); }
-.contact dd { margin: 0; word-break: break-all; }
+.contact dt,
+.contact dd {
+  background: var(--card);
+  box-shadow: 0 10px 24px -14px rgba(47,63,40,.25);
+  text-align: center;
+}
+.contact dt {
+  grid-row: 1;
+  margin: 0;
+  padding: 1.6rem 1.6rem 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .25em;
+  color: var(--orange);
+}
+.contact dd {
+  grid-row: 2;
+  margin: 0;
+  padding: .1rem 1.6rem 1.6rem;
+  border-radius: 0 0 var(--radius) var(--radius);
+  font-size: 1.3rem;
+  font-weight: 500;
+  word-break: break-all;
+}
+.contact dd a { text-decoration: none; color: var(--moss-dark); }
+.contact dd a:hover { color: var(--brown); }
+.contact dd a.placeholder { color: var(--muted); font-size: 1rem; }
 
 /* ---- 一番下 ---- */
 .footer {
-  margin-top: 4rem;
-  padding: 2rem 1.25rem;
-  background: var(--green-dark);
+  padding: 3rem 1.25rem;
+  background: var(--moss-dark);
   color: #e8eee4;
   text-align: center;
 }
 .footer p { margin: 0; }
-.footer .small { font-size: .85rem; opacity: .8; }
-
-@media (max-width: 600px) {
-  .section { padding-top: 2.5rem; }
-  .map { aspect-ratio: 4 / 5; }
-  .gallery { grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+.footer p:first-child {
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: .15em;
 }
+.footer .small { margin-top: .3rem; font-size: .82rem; opacity: .75; }
+
+/* ---- スマホ ---- */
+@media (max-width: 700px) {
+  .menu { gap: .1rem 1.1rem; padding: .6rem .75rem; }
+  .menu a { font-size: .88rem; letter-spacing: .05em; }
+  .section { padding: 3.8rem 1.15rem; }
+  .section h2 { margin-bottom: 2rem; }
+  .about-text { font-size: 1rem; }
+  .about-text .lead { font-size: 1.1rem; }
+  .news-item { padding: 1.3rem 1.3rem; }
+  .gallery { grid-template-columns: 1fr; gap: 1rem; }
+  .access-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+  .access-info { padding: 1.5rem; }
+  .contact { grid-template-columns: 1fr; }
+  .message { padding: 4.5rem 1.25rem; }
+  .numbers { grid-template-columns: repeat(2, 1fr); gap: .8rem; }
+  .numbers li { padding: 1.2rem .6rem 1rem; }
+  .num { font-size: 2.2rem; }
+  .numbers-why { font-size: 1.05rem; margin-top: 2.2rem; }
+  .support-lead { margin-top: -.5rem; text-align: left; }
+  .support-list { grid-template-columns: 1fr; }
+  .contact dt:nth-of-type(1) { grid-row: 1; }
+  .contact dd:nth-of-type(1) { grid-row: 2; }
+  .contact dt:nth-of-type(2) { grid-row: 3; margin-top: 1rem; }
+  .contact dd:nth-of-type(2) { grid-row: 4; }
+}
+
+/* 文の切れ目でだけ折り返す */
+.nb { display: inline-block; }

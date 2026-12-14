@@ -10,11 +10,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tenkunomori-emu.com/">
   <meta property="og:image" content="https://tenkunomori-emu.com/images/top.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="hero">
+  <header class="hero" id="top">
     <!-- 一番上の写真は images/top.jpg です。同じ名前で上げ直すと入れ替わります -->
     <img class="hero-img" src="images/top.jpg" alt="天空の森 エミュー牧場">
     <div class="hero-inner visually-hidden">
@@ -24,9 +27,10 @@
   </header>
 
   <nav class="menu">
-    <a href="#about">トップ</a>
+    <a href="#top">トップ</a>
     <a href="#news">お知らせ</a>
     <a href="#photos">ギャラリー</a>
+    <a href="#support">応援する</a>
     <a href="#access">アクセス</a>
     <a href="#contact">連絡先</a>
   </nav>
@@ -34,42 +38,57 @@
   <main>
 
     <!-- ===== 牧場について ===== -->
-    <section id="about" class="section">
-      <h2>牧場について</h2>
-      <!-- ▼▼ 紹介の文。書き換えるときは、この下の <p> の中を直します ▼▼ -->
-      <p>
-        天空の森エミュー牧場は、静岡県森町の三倉・大河地区にあります。
-        かつては運動会ができるほどにぎわったこの地域も、今では6世帯、小学生は1人になりました。
-      </p>
-      <p>
-        この地域にもう一度人が集まり、子どもたちや若い世代につながる仕事や産業を残したい。
-        その想いから、2025年の春にエミューの飼育を始めました。
-      </p>
-      <p>
-        エミューはおとなしく、においや鳴き声も気になりにくい動物です。
-        オイル・肉・羽・皮・骨まで、ひとつの命を無駄なく活かせます。
-      </p>
-      <p>
-        私たちが目指すのは、珍しい鳥を飼うだけの牧場ではありません。
-        地域に新しい産業や交流を生み、次の世代へ希望をつないでいく場所です。
-      </p>
-      <p>
-        これからは、応援してくださる皆さまと一緒に、ヒナたちの成長を見守りながら牧場を育てていきたいと考えています。
-      </p>
+    <section id="about" class="section section-about">
+      <div class="inner">
+      <h2><span class="en">ABOUT</span>牧場について</h2>
+      <!-- ▼▼ 紹介の文。書き換えるときは、この下の <p> の中を直します。
+           1つの <p> が1つの段落です。<p> の中では改行しないで、続けて書きます ▼▼ -->
+      <div class="about-text">
+        <p class="lead">天空の森エミュー牧場は、静岡県森町の三倉・大河地区にあります。かつては運動会ができるほどにぎわったこの地域も、今では6世帯、小学生は1人になりました。</p>
+        <p>この地域にもう一度人が集まり、子どもたちや若い世代につながる仕事や産業を残したい。その想いから、2025年の春にエミューの飼育を始めました。エミューはおとなしく、においや鳴き声も気になりにくい動物です。オイル・肉・羽・皮・骨まで、ひとつの命を無駄なく活かせます。</p>
+        <p>私たちが目指すのは、珍しい鳥を飼うだけの牧場ではありません。地域に新しい産業や交流を生み、次の世代へ希望をつないでいく場所です。これからは、応援してくださる皆さまと一緒に、ヒナたちの成長を見守りながら牧場を育てていきたいと考えています。</p>
+      </div>
       <!-- ▲▲ 紹介の文ここまで ▲▲ -->
+      </div>
+    </section>
+
+    <!-- ===== 想いのことば(写真の上に文字) ===== -->
+    <section class="message" aria-label="牧場の想い">
+      <div class="message-inner">
+        <p class="message-main">小さな命に、<br>あたたかい居場所を。</p>
+        <p class="message-sub">そして、次の世代へつながる新しい希望を。</p>
+      </div>
+    </section>
+
+    <!-- ===== 数字で見る牧場(数字が変わったら、ここを書き換えます) ===== -->
+    <section id="numbers" class="section section-numbers">
+      <div class="inner">
+      <h2><span class="en">NUMBERS</span>数字で見る牧場</h2>
+      <ul class="numbers">
+        <li><span class="num-label">地区の世帯数</span><span class="num">6<small>世帯</small></span><span class="num-note">小学生は1人</span></li>
+        <li><span class="num-label">飼育を始めた年</span><span class="num">2025<small>年春</small></span><span class="num-note">親鳥は9羽</span></li>
+        <li><span class="num-label">この冬に生まれた卵</span><span class="num">60<small>個</small></span><span class="num-note">ふ卵器は1台だけ</span></li>
+        <li><span class="num-label">育っているヒナ</span><span class="num">24<small>羽</small></span><span class="num-note">ふ化した30羽のうち</span></li>
+      </ul>
+      <p class="numbers-note">数字は、2026年のクラウドファンディングのときのものです。</p>
+      <p class="numbers-why"><span class="nb">珍しいから始めたのではありません。</span><br><span class="nb">この地域の新しい希望に</span><span class="nb">つながると感じたから、</span><span class="nb">エミューを選びました。</span></p>
+      </div>
     </section>
 
     <!-- ===== お知らせ(中身は oshirase.txt に書きます) ===== -->
-    <section id="news" class="section">
-      <h2>お知らせ</h2>
+    <section id="news" class="section section-news">
+      <div class="inner">
+      <h2><span class="en">NEWS</span>お知らせ</h2>
       <div id="news-list" class="news-list">
         <p class="news-empty">お知らせを読み込んでいます…</p>
+      </div>
       </div>
     </section>
 
     <!-- ===== ギャラリー ===== -->
-    <section id="photos" class="section">
-      <h2>ギャラリー</h2>
+    <section id="photos" class="section section-photos">
+      <div class="inner">
+      <h2><span class="en">GALLERY</span>ギャラリー</h2>
       <div class="gallery">
         <img src="images/photo-1.jpg" alt="エミューのヒナたちを守るためのお家を作りたい!! 家の形の図とヒナと足あとのイラスト" loading="lazy">
         <img src="images/photo-2.jpg" alt="エミューはおとなしい性格で飼育しやすい動物。オイル・肉・羽・皮・骨まで幅広く活用でき、地域産業としても大きな可能性を秘めています。エミューのヒナの写真つき" loading="lazy">
@@ -78,15 +97,46 @@
         <img src="images/photo-5.jpg" alt="岩場の前の芝生に立つエミュー" loading="lazy">
         <img src="images/photo-6.jpg" alt="身を寄せ合うエミューのヒナたち。手前のヒナがこちらを見ている" loading="lazy">
       </div>
+      </div>
+    </section>
+
+    <!-- ===== 応援する ===== -->
+    <section id="support" class="section section-support">
+      <div class="inner">
+      <h2><span class="en">SUPPORT</span>一緒に牧場を育てませんか</h2>
+      <p class="support-lead">この牧場を、私たちだけでなく、応援してくださる皆さまと一緒に育てていける場所にしたいと考えています。</p>
+      <ol class="support-list">
+        <li>
+          <span class="step">01</span>
+          <h3>成長を見守る</h3>
+          <p>ヒナたちの成長や牧場のできごとを、このページの<a href="#news">お知らせ</a>と<a href="#photos">ギャラリー</a>でお伝えします。</p>
+        </li>
+        <li>
+          <span class="step">02</span>
+          <h3>牧場に連絡する</h3>
+          <p>牧場の取り組みについてのお問い合わせは、<a href="#contact">電話・メール</a>でお気軽にどうぞ。</p>
+        </li>
+        <li>
+          <span class="step">03</span>
+          <h3>共同オーナー<span class="soon">準備中</span></h3>
+          <p>1羽のヒナを複数の方で見守る仕組みを考えています。名前を考えていただいたり、成長の様子を写真や動画で共有したりする予定です。</p>
+        </li>
+      </ol>
+      </div>
     </section>
 
     <!-- ===== アクセス ===== -->
-    <section id="access" class="section">
-      <h2>アクセス</h2>
-      <p class="address">
-        静岡県周智郡森町三倉2267<br>
-        (三倉・大河地区)
-      </p>
+    <section id="access" class="section section-access">
+      <div class="inner">
+      <h2><span class="en">ACCESS</span>アクセス</h2>
+      <div class="access-grid">
+        <div class="access-info">
+        <p class="address">
+          静岡県周智郡森町三倉2267<br>
+          (三倉・大河地区)
+        </p>
+        <p><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%9D%99%E5%B2%A1%E7%9C%8C%E5%91%A8%E6%99%BA%E9%83%A1%E6%A3%AE%E7%94%BA%E4%B8%89%E5%80%892267" target="_blank" rel="noopener">Google マップで開く</a></p>
+        </div>
       <div class="map">
         <iframe
           src="https://maps.google.com/maps?q=%E9%9D%99%E5%B2%A1%E7%9C%8C%E5%91%A8%E6%99%BA%E9%83%A1%E6%A3%AE%E7%94%BA%E4%B8%89%E5%80%892267&amp;z=14&amp;output=embed"
@@ -95,20 +145,23 @@
           referrerpolicy="no-referrer-when-downgrade"
           allowfullscreen></iframe>
       </div>
-      <p><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%9D%99%E5%B2%A1%E7%9C%8C%E5%91%A8%E6%99%BA%E9%83%A1%E6%A3%AE%E7%94%BA%E4%B8%89%E5%80%892267" target="_blank" rel="noopener">Google マップで開く</a></p>
+      </div>
+      </div>
     </section>
 
     <!-- ===== 連絡先 ===== -->
-    <section id="contact" class="section">
-      <h2>連絡先</h2>
+    <section id="contact" class="section section-contact">
+      <div class="inner">
+      <h2><span class="en">CONTACT</span>連絡先</h2>
       <dl class="contact">
         <dt>電話</dt>
         <!-- ▼▼ 電話番号。2か所(tel: のあとと、表示の文字)を書き換えます。例: tel:0538-00-0000 ▼▼ -->
-        <dd><a href="tel:0000-00-0000" class="placeholder">0538-86-0871</a></dd>
+        <dd><a href="tel:0538-86-0871">0538-86-0871</a></dd>
         <dt>メール</dt>
         <!-- ▼▼ メールアドレス。2か所(mailto: のあとと、表示の文字)を書き換えます ▼▼ -->
         <dd><a href="mailto:info@example.com" class="placeholder">info@example.com(準備中)</a></dd>
       </dl>
+      </div>
     </section>
 
   </main>
