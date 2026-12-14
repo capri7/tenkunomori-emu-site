@@ -38,21 +38,136 @@ a:hover { color: var(--brown); }
 
 img { max-width: 100%; }
 
-/* ---- 一番上の写真(横いっぱいに出す) ---- */
-.hero { margin: 0; line-height: 0; }
-.hero-img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-/* 牧場の名前は写真に入っているので、画面には出さず、検索や読み上げのためだけに残す */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
+/* ---- 一番上の写真と牧場の名前 ----
+   パソコン: 左に名前、右に写真 / スマホ: 上に写真、下に名前 */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(340px, 40%) 1fr;
+  margin: 0;
+  height: min(88vh, 760px);
+  min-height: 480px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+  color: #fff;
+  background: var(--moss-dark);
+}
+.hero-photo {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  overflow: hidden;
+}
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  animation: hero-zoom 14s ease-out both;
+}
+@keyframes hero-zoom {
+  from { transform: scale(1.08); }
+  to   { transform: scale(1); }
+}
+/* 写真と名前の境目をやわらかくする */
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--moss-dark) 0%, rgba(47,63,40,0) 22%);
+  pointer-events: none;
+}
+.hero-inner {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  position: relative;
+  z-index: 1;
+  padding: 2rem clamp(1.5rem, 4vw, 4rem);
+  animation: hero-in 1.2s .2s ease-out both;
+}
+/* 背景の大きな足あと */
+.hero-inner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -2rem;
+  bottom: -3rem;
+  width: 260px;
+  height: 260px;
+  background: rgba(255,255,255,.04);
+  -webkit-mask: var(--foot) center / contain no-repeat;
+  mask: var(--foot) center / contain no-repeat;
+  transform: rotate(-18deg);
+}
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-place {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  margin: 0 0 .8rem;
+  font-size: clamp(.8rem, 1.6vw, .95rem);
+  letter-spacing: .25em;
+  opacity: .95;
+}
+.hero-place::before {
+  content: "";
+  width: 2.2em;
+  height: 1px;
+  background: currentColor;
+}
+.hero-title {
+  margin: 0;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+  line-height: 1.25;
+  letter-spacing: .12em;
+  text-shadow: 0 2px 18px rgba(0,0,0,.35);
+}
+.hero-copy {
+  display: inline-block;
+  margin: 1.3rem 0 0;
+  padding-top: 1rem;
+  border-top: 2px solid var(--orange);
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1rem, 2.4vw, 1.4rem);
+  letter-spacing: .14em;
+}
+.hero-scroll {
+  position: absolute;
+  z-index: 1;
+  right: 1.6rem;
+  bottom: 1.6rem;
+  writing-mode: vertical-rl;
+  font-size: .7rem;
+  letter-spacing: .3em;
+  color: #fff;
+  text-decoration: none;
+  opacity: .85;
+}
+.hero-scroll::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 56px;
+  margin: .6rem auto 0;
+  background: linear-gradient(#fff, rgba(255,255,255,0));
+  animation: scroll-line 2s ease-in-out infinite;
+}
+@keyframes scroll-line {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-img, .hero-inner, .hero-scroll::after { animation: none; }
 }
 
 /* ---- メニュー ---- */
@@ -220,9 +335,10 @@ img { max-width: 100%; }
   padding: 7rem 1.25rem;
   text-align: center;
   color: #fff;
-  background:
-    linear-gradient(rgba(35,45,28,.62), rgba(35,45,28,.62)),
-    url("images/photo-6.jpg") center 40% / cover no-repeat;
+  /* エミューの足あとが歩いていく模様 */
+  background-color: var(--moss-dark);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='4' stroke-linecap='round'%3E%3Cg transform='translate(40 100) rotate(-20)'%3E%3Cpath d='M0 18V0M0 6-10-8M0 6 10-8'/%3E%3C/g%3E%3Cg transform='translate(115 45) rotate(-20)'%3E%3Cpath d='M0 18V0M0 6-10-8M0 6 10-8'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
   background-attachment: scroll;
 }
 .message-main {
@@ -469,6 +585,17 @@ img { max-width: 100%; }
   .access-grid { grid-template-columns: 1fr; gap: 1.2rem; }
   .access-info { padding: 1.5rem; }
   .contact { grid-template-columns: 1fr; }
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    height: auto;
+    min-height: 0;
+  }
+  .hero-photo { grid-column: 1; grid-row: 1; aspect-ratio: 4 / 3.4; }
+  .hero-photo::after { background: linear-gradient(to top, var(--moss-dark) 0%, rgba(47,63,40,0) 30%); }
+  .hero-inner { grid-column: 1; grid-row: 2; padding: .5rem 1.4rem 2.6rem; margin-top: -2.5rem; }
+  .hero-inner::before { left: auto; right: -2rem; bottom: -2rem; width: 180px; height: 180px; }
+  .hero-scroll { display: none; }
   .message { padding: 4.5rem 1.25rem; }
   .numbers { grid-template-columns: repeat(2, 1fr); gap: .8rem; }
   .numbers li { padding: 1.2rem .6rem 1rem; }

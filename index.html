@@ -18,12 +18,16 @@
 <body>
 
   <header class="hero" id="top">
-    <!-- 一番上の写真は images/top.jpg です。同じ名前で上げ直すと入れ替わります -->
-    <img class="hero-img" src="images/top.jpg" alt="天空の森 エミュー牧場">
-    <div class="hero-inner visually-hidden">
-      <p class="hero-place">静岡県 森町 三倉・大河地区</p>
-      <h1>天空の森 <span>エミュー牧場</span></h1>
+    <!-- 一番上の写真は images/top.jpg です。
+         横長の写真(横 1600〜2400 ピクセルくらい)を、同じ名前で上げ直すと入れ替わります。
+         写真の上の文字は、下の3行を書き換えます -->
+    <div class="hero-photo"><img class="hero-img" src="images/top.jpg" alt="身を寄せ合うエミューのヒナたち"></div>
+    <div class="hero-inner">
+      <p class="hero-place">静岡県森町 三倉・大河地区</p>
+      <h1 class="hero-title">天空の森<br>エミュー牧場</h1>
+      <p class="hero-copy">未来の子どもたちへ、希望を届けたい。</p>
     </div>
+    <a class="hero-scroll" href="#about" aria-label="下へ進む">SCROLL</a>
   </header>
 
   <nav class="menu">
